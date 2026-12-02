@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
-        <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
+        <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
     </ItemGroup>
 </Project>
