@@ -22,7 +22,8 @@ internal sealed class RelaySigningHandler(Uri endpoint, SigningCredentials crede
         if (!string.Equals(uri.Scheme, endpoint.Scheme, StringComparison.OrdinalIgnoreCase) ||
             !string.Equals(uri.IdnHost, endpoint.IdnHost, StringComparison.OrdinalIgnoreCase) || uri.Port != endpoint.Port || uri.UserInfo.Length != 0)
             throw new InvalidOperationException("The request leaves the configured relay origin.");
-        if (uri.AbsolutePath.StartsWith("/api/hubs/", StringComparison.OrdinalIgnoreCase))
+        if (uri.AbsolutePath.TrimEnd('/').Equals("/api/stats", StringComparison.OrdinalIgnoreCase) ||
+            uri.AbsolutePath.StartsWith("/api/hubs/", StringComparison.OrdinalIgnoreCase))
         {
             var descriptor = new SecurityTokenDescriptor
             {
